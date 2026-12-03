@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Claude to Flow — Batch Video",
+  "version": "1.4.0",
+  "description": "Sinh nhiều scene prompt bằng Claude và tự động điền lần lượt vào Google Flow để tạo video hàng loạt",
+  "permissions": ["storage", "scripting", "alarms", "debugger"],
+  "host_permissions": [
+    "https://api.anthropic.com/*",
+    "https://labs.google/fx/*",
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://labs.google/fx/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
